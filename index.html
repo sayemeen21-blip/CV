@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NcEuyh9YqHxAU16WHfEl5HgKov3pumwq90UwUy0Y19k='; style-src 'sha256-LeJTIsS7zoVY4YrEEvW7I3ZmcGY484PG3v9Bec3N+kk=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ummay Solmatus Sayemeen — CV City</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏙️</text></svg>">
+<meta name="description" content="Interactive 3D city CV of Ummay Solmatus Sayemeen, 3rd-year Applied Computer Science student at Wrocław University of Science and Technology, seeking an IT internship. Drag to spin, click a building to open a section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dceafe; --sky1:#aee1ff; --sky2:#eaf6ff; --text:#17223b; --muted:#53607d;
+  --accent:#6d28d9; --accent2:#ec4899; --card:#ffffffee; --border:#d6e3f5; --chip:#eef3fd;
+  --win:rgba(255,255,255,.55);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b1020; --sky1:#0d1230; --sky2:#1a2250; --text:#eef1ff; --muted:#9aa4c7;
+  --accent:#a78bfa; --accent2:#f472b6; --card:#151b33ee; --border:#272e52; --chip:#1c2446;
+  --win:#ffd96b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3,.logo{font-family:'Space Grotesk',Inter,sans-serif}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:99;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 6vw;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--border)}
+.logo{font-weight:700;font-size:1.1rem}.logo span{color:var(--accent)}
+.nav-r{display:flex;gap:8px;align-items:center}
+.ibtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--chip);cursor:pointer;font-size:1.05rem;transition:transform .15s}
+.ibtn:hover{transform:scale(1.1)}
+
+.intro{text-align:center;padding:38px 6vw 6px;max-width:760px;margin:0 auto}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:2px;font-size:.78rem;text-transform:uppercase}
+.intro h1{font-size:clamp(1.9rem,6vw,3rem);margin:8px 0 4px;line-height:1.1;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .sub{color:var(--muted);font-size:1.02rem}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.qbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);text-decoration:none;color:var(--text);font-size:.86rem;font-weight:500;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.qbtn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(0,0,0,.35)}
+.qbtn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.hint{margin-top:16px;font-size:.85rem;color:var(--muted)}
+
+.city-wrap{position:relative;height:68vh;min-height:440px;margin:14px auto 10px;max-width:1040px;border-radius:26px;overflow:hidden;
+  cursor:grab;touch-action:none;perspective:2200px;perspective-origin:50% 20%;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(var(--sky1),var(--sky2));box-shadow:0 30px 70px -30px rgba(30,40,90,.45);transition:background .4s}
+.city-wrap:active{cursor:grabbing}
+.sun,.moon{position:absolute;top:30px;right:56px;width:46px;height:46px;border-radius:50%;transition:opacity .4s}
+.cloud.c1{width:90px;height:28px;top:12%;left:6%}.cloud.c2{width:70px;height:22px;top:24%;left:40%;animation-delay:-22s}
+.sun{background:#ffd34d;box-shadow:0 0 50px 18px #ffd34d88}
+.moon{opacity:0;background:#dfe6ff;box-shadow:0 0 30px 10px #dfe6ff55}
+#stars{transition:opacity .4s}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.cloud{position:absolute;background:rgba(255,255,255,.85);border-radius:50px;filter:blur(1px);animation:drift 50s linear infinite}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(1200px)}}
+:root[data-theme="dark"] .cloud{opacity:.15}
+
+.world{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(-55deg) rotateY(var(--spin,-28deg)) scale3d(var(--zoom,1),var(--zoom,1),var(--zoom,1))}
+.ground{position:absolute;left:0;top:0;width:820px;height:820px;margin:-410px 0 0 -410px;
+  transform:rotateX(90deg);border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb,var(--accent) 12%,transparent) 0, transparent 65%),
+    repeating-linear-gradient(0deg, color-mix(in srgb,var(--text) 7%,transparent) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, color-mix(in srgb,var(--text) 7%,transparent) 0 1px, transparent 1px 40px);
+  background-color:color-mix(in srgb, var(--accent) 18%, var(--sky2));
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent)}
+.bld{position:absolute;left:0;top:0;transform-style:preserve-3d;cursor:pointer}
+.bld-body{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:transform .2s}
+.bld-body.hover{transform:scale3d(1.06,1.06,1.06)}
+.box{position:absolute;transform-style:preserve-3d}
+.face{position:absolute;background-repeat:space}
+.face.win{background-image:linear-gradient(var(--win),var(--win));background-size:11px 15px;background-origin:content-box;background-clip:border-box;padding:16px 14px}
+.anchor{position:absolute;left:0;top:0;width:1px;height:1px}
+
+.labels-layer{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pin{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.82rem;font-weight:600;white-space:nowrap;
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.35);cursor:pointer;transition:scale .15s}
+.pin:hover,.pin:focus-visible{scale:1.1}
+.pin .ico{font-size:1rem}
+.ctl{position:absolute;right:14px;bottom:14px;z-index:7;display:flex;gap:8px}
+.ctl .ibtn{background:var(--card);backdrop-filter:blur(6px)}
+
+.sections{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1040px;margin:0 auto;padding:6px 4vw 10px}
+.sec{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:14px;border:1px solid var(--border);background:var(--card);
+  cursor:pointer;font-size:.86rem;font-weight:500;transition:transform .15s,border-color .15s}
+.sec:hover,.sec.hover{transform:translateY(-2px);border-color:var(--c)}
+.sec i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(10,14,30,.55);backdrop-filter:blur(4px);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{background:var(--card);border:1px solid var(--border);border-top:6px solid var(--c,var(--accent));border-radius:22px;max-width:640px;width:100%;
+  max-height:88vh;overflow:auto;padding:28px 32px 22px;transform:translateY(16px) scale(.97);transition:transform .25s;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.modal-overlay.open .modal{transform:none}
+.modal h2{margin-bottom:14px;padding-right:34px}
+.modal .close{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;
+  background:var(--chip);border:1px solid var(--border);cursor:pointer;font-size:1rem}
+.modal-inner{position:relative}
+.modal p{color:var(--muted);margin-bottom:10px;font-size:.95rem;line-height:1.55}
+.modal h4{margin:16px 0 4px;font-size:.98rem;color:var(--accent)}
+.modal h4 small{font-weight:500;color:var(--muted);font-size:.8rem}
+.modal ul{margin-left:18px;color:var(--muted);font-size:.92rem;line-height:1.5}
+.modal li{margin-bottom:6px}
+.modal li b{color:var(--text)}
+table.skilltbl{width:100%;border-collapse:collapse;font-size:.88rem}
+table.skilltbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+table.skilltbl td:first-child{width:34%;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:var(--chip);border:1px solid var(--border);padding:4px 11px;border-radius:999px;font-size:.8rem}
+.contact-row{display:flex;gap:12px;align-items:center;padding:11px 14px;margin-bottom:8px;border:1px solid var(--border);border-radius:14px;background:var(--chip);
+  text-decoration:none;color:var(--text);font-size:.93rem}
+a.contact-row:hover{border-color:var(--accent)}
+.contact-row span:first-child{font-size:1.3rem}
+.lang{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--border);font-size:.95rem}
+.lang em{font-style:normal;color:var(--muted);font-size:.85rem}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.pn button{background:var(--chip);border:1px solid var(--border);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:.86rem}
+.pn button:hover{border-color:var(--accent)}
+footer{max-width:760px;margin:0 auto;text-align:center;padding:22px 6vw 30px;color:var(--muted);font-size:.85rem}
+footer details{margin-top:12px;font-size:.74rem;line-height:1.5;text-align:left}
+footer summary{cursor:pointer;text-align:center}
+footer details p{margin-top:8px}
+.mt{margin-top:12px}
+button.chip{color:inherit;font:inherit;font-size:.8rem;line-height:1.3;padding:4px 11px;cursor:pointer}
+.chips{align-items:flex-start}
+.chip{line-height:1.3}
+.chip.live{border-color:var(--accent)}
+.chip.live:hover{background:var(--accent);color:#fff}
+.chip.prog{border-style:dashed}
+.play{font-size:.7em;color:var(--accent);margin-left:2px}
+.chip.live:hover .play{color:#fff}
+.modal p.src{font-size:.78rem;font-style:italic;margin-bottom:8px}
+.tt td,.tt th{text-align:center;padding:6px 6px}
+.tt th{font-size:.74rem;color:var(--muted);border-bottom:1px solid var(--border)}
+table.tt td:first-child{width:auto;font-weight:400}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin:8px 0 10px}
+.bars i{flex:1;background:var(--accent);border-radius:3px 3px 0 0}
+.bars i.hl{background:#f59e0b}.bars i.done{background:#22c55e}
+.tool .row{margin:8px 0}
+.tab.go{background:var(--accent);color:#fff;border-color:transparent}
+.gantt{display:flex;margin:10px 0 4px;border-radius:10px;overflow:hidden;min-height:46px;border:1px solid var(--border)}
+.gantt div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:.8rem;min-width:24px;padding:4px 0;border-right:1px solid rgba(255,255,255,.45)}
+.gantt div small{font-weight:400;font-size:.65rem;opacity:.9}
+.gantt .idle{background:var(--chip);color:var(--muted)}
+.hb{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:4px 0;color:var(--muted)}
+.hb span:first-child{width:92px;text-align:right;color:var(--text);flex:none}
+.hb div{flex:1;height:10px;background:var(--chip);border-radius:6px;overflow:hidden}
+.hb div i{display:block;height:100%;background:var(--accent)}
+.hb span:last-child{width:96px;flex:none}
+.mat{display:inline-table;width:auto;margin:4px 12px 4px 0;border-left:2px solid var(--text);border-right:2px solid var(--text)}
+.mat td{padding:4px 9px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tab{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--chip);cursor:pointer;font-size:.84rem}
+.tab.on{background:var(--accent);color:#fff;border-color:transparent}
+.tool[hidden]{display:none}
+.tool label{display:block;font-size:.82rem;color:var(--muted);margin:4px 0 5px}
+.tool input,.tool select,.tool textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--chip);color:var(--text);font:inherit;font-size:.92rem}
+.tool textarea{min-height:64px;resize:vertical}
+.tool .row{display:flex;gap:10px}.tool .row>*{flex:1}
+.out{margin-top:12px;font-size:.84rem}
+.out code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.out .bad{color:#ef4444;font-weight:600}
+.bar{height:9px;border-radius:99px;background:var(--chip);border:1px solid var(--border);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--bc,#ef4444);transition:width .25s,background .25s}
+.nm-box{fill:var(--chip);stroke:var(--border);stroke-width:1.5}
+.nm-dmz{fill:color-mix(in srgb,#f59e0b 14%,transparent);stroke:#f59e0b;stroke-dasharray:5 4}
+.nm-lan{fill:color-mix(in srgb,#22c55e 12%,transparent);stroke:#22c55e;stroke-dasharray:5 4}
+.nm-fw{fill:#ef4444}
+.nm-t{fill:var(--text);font-size:12px;font-family:Inter,sans-serif;text-anchor:middle}
+.nm-s{fill:var(--muted);font-size:10px;font-family:Inter,sans-serif;text-anchor:middle}
+.nm-line{stroke:var(--muted);stroke-width:1.6;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.g1{background:#22c55e}.g2{background:#3b82f6}.g3{background:#ef4444}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.live{border:1px solid var(--border);border-radius:14px;background:var(--chip);padding:12px 14px;margin:8px 0 4px}
+.live div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:.86rem;border-bottom:1px dashed var(--border)}
+.live div:last-child{border:none}
+.live span:last-child{font-weight:600;text-align:right;word-break:break-all}
+.ok{color:#16a34a}.warn{color:#d97706}
+#printCv{display:none}
+@media(max-width:640px){
+  .city-wrap{height:60vh;min-height:400px}
+  .pin{font-size:.74rem;padding:5px 9px}
+  .modal{padding:24px 20px 18px}
+}
+@media(prefers-reduced-motion:reduce){.cloud,.star{animation:none}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;padding:0}
+  body>*:not(#printCv){display:none !important}
+  #printCv{display:block;font-size:10.5pt;line-height:1.45}
+  #printCv h1{font-size:20pt;margin-bottom:2pt;color:#000;background:none;-webkit-text-fill-color:#000}
+  #printCv .pc-sub{margin-bottom:10pt;color:#333}
+  #printCv section{margin-bottom:10pt;break-inside:avoid}
+  #printCv h2{font-size:12pt;border-bottom:1px solid #999;padding-bottom:2pt;margin:8pt 0 4pt;color:#000}
+  #printCv h4{font-size:10.5pt;margin:6pt 0 1pt;color:#000}
+  #printCv p,#printCv li{color:#000;margin-bottom:2pt;font-size:10pt}
+  #printCv ul{margin-left:16pt}
+  #printCv .chips{display:inline}.chip{border:none;background:none;padding:0 6pt 0 0;font-size:10pt}
+  #printCv .chip:not(:last-child)::after{content:","}
+  #printCv .contact-row{border:none;background:none;padding:0;margin:0 0 2pt}
+  #printCv table td{padding:3pt 4pt;border-bottom:1px solid #ddd}
+  #printCv a{color:#000}
+  #printCv .play{display:none}
+  #printCv .pc-note{font-size:8pt;margin-top:10pt}
+  #printCv small{font-weight:400}
+}
+
+.more h4{font-size:.9rem}
+body.simple{background:#fff;color:#111}
+body.simple>*:not(#printCv){display:none}
+body.simple #printCv{display:block;max-width:780px;margin:0 auto;padding:20px;line-height:1.5}
+body.simple #printCv h2{font-size:1.1rem;border-bottom:1px solid #999;margin:18px 0 8px}
+body.simple #printCv h4{margin:10px 0 2px}
+body.simple #printCv ul{margin-left:18px}
+#printCv .chips{display:block}
+#printCv button.chip{border:none;background:none;padding-left:0;cursor:default}
+#printCv .more,#printCv .play,#printCv p.src{display:none}
+body.simple #printCv .chip{border:none;background:none;padding:0 10px 0 0}
+body.simple #printCv a{color:#1d4ed8;word-break:break-all}
+#printCv a[href^="http"]::after{content:" (" attr(href) ")"}
+@media print{#backBtn{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Ummay<span>.city</span></div>
+  <div class="nav-r">
+    <button class="chip" id="simpleBtn">📄 Simple CV</button>
+    <button class="ibtn" id="printBtn" aria-label="Print or save as PDF" title="Print / save as PDF">🖨️</button>
+    <button class="ibtn" id="themeBtn" aria-label="Toggle day/night" title="Day / night">🌙</button>
+  </div>
+</nav>
+
+<header class="intro">
+  <span class="eyebrow">Welcome to</span>
+  <h1>Ummay Solmatus Sayemeen</h1>
+  <p class="sub">3rd-year Applied Computer Science student · IT Internship candidate · Wrocław, Poland (open to on-site, hybrid or remote)</p>
+  <div class="quick">
+    <a class="qbtn" data-c="gh" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+  </div>
+  <div class="hint">🖱️ Drag the city to spin it · click any building or sign to step inside</div>
+</header>
+
+<div class="city-wrap" id="cityWrap">
+  <div class="sun" id="sun"></div>
+  <div class="moon" id="moon"></div>
+  <div id="stars"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="world" id="world"><div class="ground"></div></div>
+  <div class="labels-layer" id="labels"></div>
+  <div class="ctl">
+    <button class="ibtn" id="spinBtn" aria-label="Pause auto-rotate" title="Pause / resume rotation">⏸️</button>
+  </div>
+</div>
+
+<div class="sections" id="sections" aria-label="CV sections"></div>
+
+<footer>
+  Built with care in Wrocław · © <span id="yr"></span> Ummay Solmatus Sayemeen
+  <details>
+    <summary>Data processing consent / Zgoda na przetwarzanie danych</summary>
+    <p>I hereby give consent for my personal data included in my application to be processed for the purposes of the recruitment process under the European Parliament's and Council of the European Union Regulation on the Protection of Natural Persons as of 27 April 2016, with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (GDPR / RODO).</p>
+    <p lang="pl">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).</p>
+  </details>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Section details" id="modal">
+    <div class="modal-inner">
+      <button class="close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+      <div class="pn"><button id="prevBtn"></button><button id="nextBtn"></button></div>
+    </div>
+  </div>
+</div>
+
+<main id="printCv" aria-hidden="true"></main>
+
+<template id="tmpl-about">
+  <h2>🏠 Home — About Me</h2>
+  <p>Third-year Applied Computer Science student at Wrocław University of Science and Technology with a solid base in algorithms, networks, operating systems, cybersecurity and web development. About a year of part-time IT help desk and customer service work. Comfortable with JavaScript, React, Node.js, Python and networking, with a testing mindset and clear communication in English (C1), Polish, Hindi and Bengali. Open to on-site, hybrid or remote work.</p>
+</template>
+
+<template id="tmpl-education">
+  <h2>🎓 Library — Education</h2>
+  <h4>Politechnika Wrocławska <small>Wrocław University of Science and Technology</small></h4>
+  <p>B.Sc. in Applied Computer Science · 3rd year · full-time · English-language programme<br>Wrocław, Poland · Started October 2024 · Expected graduation: 2028</p>
+
+  <h4>London South Bank University <small>2023 – 2024</small></h4>
+  <p>Bachelor’s programme, Mechanical Engineering (1 year of study)</p>
+  <h4>Relevant coursework</h4>
+  <div class="chips"><span class="chip">Data Structures &amp; Algorithms</span><span class="chip">Operating Systems</span><button class="chip live" data-open="lab" data-tab="subnet">Computer Networks <span class="play">▶</span></button><span class="chip">Object-Oriented Programming</span><span class="chip">Managing IT Infrastructure</span><span class="chip">Software Engineering (in progress)</span><span class="chip">.NET Web Applications (in progress)</span><span class="chip">Cybersecurity (in progress)</span></div>
+</template>
+
+<template id="tmpl-skills">
+  <h2>🛠️ Workshop — Skills</h2>
+  <table class="skilltbl">
+    <tr><td>Programming</td><td><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C/C++</span><span class="chip">JavaScript (ES6+)</span><span class="chip">SQL</span></div></td></tr>
+    <tr><td>Frontend</td><td><div class="chips"><span class="chip">HTML5 &amp; CSS3</span><span class="chip">Responsive design</span><span class="chip">React (hooks)</span><span class="chip">Redux Toolkit</span><span class="chip">SASS/SCSS</span><span class="chip">Bootstrap 5</span><span class="chip">CSS animations</span><span class="chip">Web Audio API</span><span class="chip">Accessibility basics</span></div></td></tr>
+    <tr><td>Backend &amp; data</td><td><div class="chips"><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST APIs</span><span class="chip">Python (Flask / FastAPI)</span><span class="chip">.NET web apps (in progress)</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span></div></td></tr>
+    <tr><td>Networks &amp; security</td><td><div class="chips"><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">DHCP</span><span class="chip">VPN</span><span class="chip">Wi-Fi</span><span class="chip">Subnetting</span><span class="chip">VLANs</span><span class="chip">Cisco Packet Tracer</span><span class="chip">ping</span><span class="chip">tracert</span><span class="chip">ipconfig</span><span class="chip">nslookup</span><span class="chip">arp</span><span class="chip">Network segmentation (DMZ / LAN)</span><span class="chip">Hashing</span><span class="chip">Password security</span><span class="chip">CSP</span></div></td></tr>
+    <tr><td>IT support</td><td><div class="chips"><span class="chip">First-line troubleshooting</span><span class="chip">JIRA</span><span class="chip">ITIL practices</span><span class="chip">macOS</span><span class="chip">Google Workspace</span><span class="chip">Microsoft 365</span><span class="chip">Okta</span><span class="chip">Technical documentation</span></div></td></tr>
+    <tr><td>Testing &amp; quality</td><td><div class="chips"><span class="chip">Unit &amp; component testing (Vitest)</span><span class="chip">Debugging</span><span class="chip">Acceptance tests (Given-When-Then)</span><span class="chip">A/B testing concepts</span></div></td></tr>
+    <tr><td>Workflow &amp; tools</td><td><div class="chips"><span class="chip">Agile / Scrum</span><span class="chip">Git &amp; GitHub</span><span class="chip">GitHub Actions (CI/CD)</span><span class="chip">Linux</span><span class="chip">Docker (basics)</span><span class="chip">Postman</span><span class="chip">VS Code</span><span class="chip">Microsoft Office</span></div></td></tr>
+  </table>
+</template>
+
+<template id="tmpl-projects">
+  <h2>🏢 Tech Tower — Projects</h2>
+  <h4>Sprint Board <small style="font-weight:400;opacity:.7">· Web Development &amp; CI/CD</small></h4>
+  <div class="chips"><span class="chip">React</span><span class="chip">Redux Toolkit</span><span class="chip">SASS</span><span class="chip">Bootstrap 5</span><span class="chip">Node.js / Express</span><span class="chip">GitHub Actions</span></div>
+  <ul>
+    <li>Built a Kanban sprint board with a Redux Toolkit store (async thunks, memoised selectors), Bootstrap 5 themed through SASS variables, and a Node.js/Express REST API with validation.</li>
+    <li>Wrote 12 automated tests (Vitest, React Testing Library, Supertest); a GitHub Actions pipeline tests, builds and deploys the app to GitHub Pages on every push.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/sprint-board" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/sprint-board/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>Metanoia — Online Exam System <small style="font-weight:400;opacity:.7">· Web Application</small></h4>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">PDF generation</span><span class="chip">Deployment</span></div>
+  <ul>
+    <li>Built a Flask web app for exam creation, student submissions and teacher grading, with PDF certificates including QR-code verification.</li>
+    <li>Deployed it to PythonAnywhere.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/metanoia-exam-system" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://leo244.pythonanywhere.com/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>LAN Troubleshooting and Optimization <small style="font-weight:400;opacity:.7">· Computer Networks · individual project</small></h4>
+  <div class="chips"><span class="chip">Cisco Packet Tracer</span><span class="chip">VLANs</span><span class="chip">ping / ipconfig / arp</span><span class="chip">Troubleshooting</span></div>
+  <ul>
+    <li>Diagnosed a “no network connectivity” fault using a 6-step method (identify, isolate, diagnose, resolve, verify, document): found the PC and gateway on different subnets and fixed the IP configuration.</li>
+    <li>Used VLANs and inter-VLAN routing to segment the network and limit broadcast traffic.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/lan-troubleshooting" target="_blank" rel="noopener noreferrer">Source code</a></li>
+  </ul>
+  
+  
+  <h4>Helpdesk Ticket API <small style="font-weight:400;opacity:.7">· Backend &amp; IT Support</small></h4>
+  <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQL</span><span class="chip">pytest</span></div>
+  <ul>
+    <li>REST API to create, filter and update IT support tickets and report counts by status, with input validation and automated tests.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/helpdesk-api" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/helpdesk-api/" target="_blank" rel="noopener noreferrer">Browser demo</a></li>
+  </ul>
+  <h4>In-Product Hints Demo <small style="font-weight:400;opacity:.7">· Frontend &amp; UX</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS animations</span><span class="chip">Web Audio API</span><span class="chip">Accessibility</span></div>
+  <ul>
+    <li>Created product, marketing and commercial notifications in three responsive design variants, with CSS animations, Web Audio sound and reduced-motion support.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/rich-hints-notifications" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/rich-hints-notifications/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <details class="more">
+  <summary>Show or hide more demos</summary>
+  <h4>IPv4 Subnet Calculator <small style="font-weight:400;opacity:.7">· Computer Networks</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">IPv4 / CIDR</span><span class="chip">Bitwise operations</span></div>
+  <ul>
+    <li>Calculated network, broadcast, masks and host ranges with a colour-coded binary view and subnet splitting.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/subnet-calculator" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/subnet-calculator/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>Browser Startpage <small style="font-weight:400;opacity:.7">· Frontend</small></h4>
+  <div class="chips"><span class="chip">React</span><span class="chip">Hooks</span><span class="chip">CSS3</span></div>
+  <ul>
+    <li>Built a start page with a live clock, search, editable speed dials and themes using React hooks.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/browser-startpage" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/browser-startpage/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  
+  <h4>A/B Test Simulator <small style="font-weight:400;opacity:.7">· Probability &amp; Statistics</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">z-test</span><span class="chip">Statistics</span></div>
+  <ul>
+    <li>Simulated visitors on two page variants and ran a two-proportion z-test to report uplift and statistical significance.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/ab-test-simulator" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/ab-test-simulator/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>Algorithm Visualizer <small style="font-weight:400;opacity:.7">· Data Structures &amp; Algorithms</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Algorithms</span></div>
+  <ul>
+    <li>Implemented bubble, selection, insertion, quick and merge sort from scratch with step-by-step animation, complexity labels and adjustable speed.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/algorithm-visualizer" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/algorithm-visualizer/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>CPU Scheduler Simulator <small style="font-weight:400;opacity:.7">· Operating Systems</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">OS Concepts</span><span class="chip">Simulation</span></div>
+  <ul>
+    <li>Simulated FCFS, SJF, SRTF, Priority and Round Robin scheduling with a Gantt chart and average waiting/turnaround time metrics.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/cpu-scheduler-simulator" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/cpu-scheduler-simulator/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>Decision Support Tool (TOPSIS) <small style="font-weight:400;opacity:.7">· Systems Analysis &amp; Decision Support</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">TOPSIS</span><span class="chip">Multi-criteria analysis</span></div>
+  <ul>
+    <li>Built an interactive multi-criteria ranking tool with weighted benefit/cost criteria and live re-ranking of alternatives.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/decision-support-topsis" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/decision-support-topsis/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>IoT Sensor Dashboard <small style="font-weight:400;opacity:.7">· Introduction to IoT</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">Canvas</span><span class="chip">MQTT-style topics</span></div>
+  <ul>
+    <li>Simulated sensor telemetry with a live chart, threshold rules with hysteresis and a virtual fan actuator.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/iot-sensor-dashboard" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/iot-sensor-dashboard/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  
+  <h4>Password &amp; Hash Lab <small style="font-weight:400;opacity:.7">· Cybersecurity</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">Web Crypto API</span><span class="chip">SHA-256</span></div>
+  <ul>
+    <li>Built a password-entropy analyser and a SHA-256 / salted-hash demo that runs fully in the browser.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/password-hash-lab" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/password-hash-lab/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <h4>Truth Table Generator <small style="font-weight:400;opacity:.7">· Logic &amp; Discrete Mathematics</small></h4>
+  <div class="chips"><span class="chip">JavaScript</span><span class="chip">Parsing</span><span class="chip">Propositional logic</span></div>
+  <ul>
+    <li>Wrote a recursive-descent parser for logic expressions that builds truth tables and classifies tautologies and contradictions.</li>
+    <li>🔗 <a href="https://github.com/sayemeen21-blip/truth-table-generator" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://sayemeen21-blip.github.io/truth-table-generator/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+  </ul>
+  <p class="mt">🔗 <a data-c="gh" data-show target="_blank" rel="noopener noreferrer"></a></p>
+  </details>
+</template>
+
+<template id="tmpl-activities">
+  <h2>🏭 Warehouse — Experience</h2>
+  <h4>IT Helpdesk Support <small style="font-weight:400;opacity:.7">· London South Bank University · Part-time · Oct 2023 – Aug 2024</small></h4>
+  <div class="chips"><span class="chip">IT support</span><span class="chip">JIRA</span><span class="chip">ITIL</span><span class="chip">Troubleshooting</span></div>
+  <ul>
+    <li>Provided first-line IT support to students and staff, troubleshooting Wi-Fi, account, password and software problems.</li>
+    <li>Used JIRA to log, prioritise and track tickets, following ITIL incident and service-request practices, and escalated complex issues to the right team.</li>
+    <li>Kept user data confidential and followed security procedures.</li>
+  </ul>
+  <h4>Customer Service <small style="font-weight:400;opacity:.7">· CoreSim, Inc. · Part-time · Aug 2023 – Aug 2024 · London, UK</small></h4>
+  <div class="chips"><span class="chip">Customer support</span><span class="chip">Telecom / SIM</span><span class="chip">4 languages</span></div>
+  <ul>
+    <li>Helped customers in person and by phone with SIM cards, plans, activations and number transfers.</li>
+    <li>Solved network, billing and device issues, explained in simple words, and served customers in English, Polish, Hindi and Bengali while handling customer data carefully.</li>
+  </ul>
+</template>
+
+<template id="tmpl-languages">
+  <h2>🌍 Embassy — Languages</h2>
+  <div class="lang"><b>English</b><em>C1 (IELTS Academic)</em></div>
+  <div class="lang"><b>Polish</b><em>Communicative</em></div>
+  <div class="lang"><b>Hindi</b><em>Native</em></div>
+  <div class="lang"><b>Bengali</b><em>Native</em></div>
+</template>
+
+<template id="tmpl-lab">
+  <h2>🧪 Cyber Lab — Networking &amp; Security Tools</h2>
+  <p>Small working tools I wrote for this page. Everything runs in your browser — nothing is sent anywhere.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" aria-selected="true" data-tab="subnet">Subnet calculator</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="hash">Hash &amp; avalanche</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="pw">Password strength</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="net">Network map</button>
+  </div>
+
+  <div class="tool" data-pane="subnet">
+    <label for="sn-in">IPv4 address in CIDR notation</label>
+    <input id="sn-in" class="sn-in" value="192.168.10.77/26" autocomplete="off" spellcheck="false" inputmode="text">
+    <div class="out sn-out"></div>
+  </div>
+
+  <div class="tool" data-pane="hash" hidden>
+    <label for="h-in">Text to hash</label>
+    <textarea id="h-in" class="h-in" spellcheck="false">hello world</textarea>
+    <label for="h-alg">Algorithm</label>
+    <select id="h-alg" class="h-alg"><option>SHA-256</option><option>SHA-512</option><option>SHA-1</option></select>
+    <div class="out"><code class="h-out"></code></div>
+    <p class="out h-av"></p>
+  </div>
+
+  <div class="tool" data-pane="pw" hidden>
+    <label for="pw-in">Try a password <b>(don't type a real one)</b></label>
+    <input id="pw-in" class="pw-in" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Tr0ub4dor&amp;3">
+    <div class="bar"><i class="pw-bar"></i></div>
+    <div class="out pw-out"></div>
+  </div>
+
+  <div class="tool" data-pane="net" hidden>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Network diagram: internet, firewall, DMZ web server and internal LAN" width="100%">
+      <rect class="nm-dmz" x="330" y="14" width="212" height="104" rx="12"/>
+      <text class="nm-s" x="436" y="30">DMZ · 10.0.20.0/24</text>
+      <rect class="nm-lan" x="330" y="182" width="212" height="104" rx="12"/>
+      <text class="nm-s" x="436" y="198">LAN · 10.0.10.0/24</text>
+      <path class="nm-line" d="M104 150 H196"/>
+      <path class="nm-line" d="M244 150 H290 M290 72 V236 M290 72 H350 M290 236 H350"/>
+      <ellipse class="nm-box" cx="58" cy="150" rx="50" ry="34"/>
+      <text class="nm-t" x="58" y="148">Internet</text><text class="nm-s" x="58" y="162">203.0.113.0/24</text>
+      <rect class="nm-fw" x="196" y="112" width="48" height="76" rx="8"/>
+      <text class="nm-t" x="220" y="146" fill="#fff">🔥</text><text class="nm-s" x="220" y="204">Firewall</text>
+      <rect class="nm-box" x="350" y="48" width="170" height="46" rx="8"/>
+      <text class="nm-t" x="435" y="68">Web server</text><text class="nm-s" x="435" y="83">10.0.20.10 · tcp/443</text>
+      <rect class="nm-box" x="350" y="213" width="170" height="46" rx="8"/>
+      <text class="nm-t" x="435" y="233">Switch → client PCs</text><text class="nm-s" x="435" y="248">10.0.10.0/24 · NAT out</text>
+      <circle r="6" fill="#22c55e"><animateMotion dur="4s" repeatCount="indefinite" path="M104 150 H290 V72 H350"/></circle>
+      <circle r="6" fill="#3b82f6"><animateMotion dur="4.5s" begin="1.2s" repeatCount="indefinite" path="M350 236 H290 V150 H104"/></circle>
+      <circle r="6" fill="#ef4444"><animateMotion dur="3.2s" begin=".6s" repeatCount="indefinite" path="M104 150 H188"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="3.2s" begin=".6s" repeatCount="indefinite"/></circle>
+    </svg>
+    <div class="legend"><span><b class="g1"></b>HTTPS to the web server (allowed, tcp/443)</span><span><b class="g2"></b>Outbound from LAN (NAT)</span><span><b class="g3"></b>Inbound to LAN — dropped (default deny)</span></div>
+    <p class="out">Concept diagram of a typical segmented network: the public web server lives in a DMZ, internal clients sit behind the firewall, and unsolicited traffic to the LAN is denied by default. Addresses use the documentation ranges / private ranges (RFC 5737 / RFC 1918).</p>
+  </div>
+</template>
+
+<template id="tmpl-contact">
+  <h2>📡 Lighthouse — Contact</h2>
+  <a class="contact-row" data-c="gh" target="_blank" rel="noopener noreferrer"><span>💻</span><span data-c="gh" data-show></span></a>
+  <div class="contact-row"><span>📍</span><span>Wrocław, Poland (open to on-site, hybrid or remote)</span></div>
+</template>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// w/h/d = footprint & height, x/z = position on the ground, roof = optional smaller box on top
+const BUILDINGS = [
+  {id:'about',      title:'Home',        icon:'🏠', color:'#22c55e', w:120,h:100,d:120, x:-230,z:70,   roof:{w:140,h:18,d:140,c:'#9a3412'}},
+  {id:'activities', title:'Warehouse',   icon:'🏭', color:'#78716c', w:170,h:80, d:130, x:-200,z:-260},
+  {id:'projects',   title:'Tech Tower',  icon:'🏢', color:'#8b5cf6', w:100,h:230,d:100, x:190, z:-70,  roof:{w:20,h:44,d:20,c:'#c4b5fd'}},
+  {id:'skills',     title:'Workshop',    icon:'🛠️', color:'#f97316', w:130,h:90, d:110, x:140, z:150,  roof:{w:50,h:30,d:50,c:'#9a3412'}},
+  {id:'education',  title:'Library',     icon:'🎓', color:'#3b82f6', w:110,h:170,d:110, x:-70, z:-140, roof:{w:70,h:26,d:70,c:'#1e40af'}},
+  {id:'languages',  title:'Embassy',     icon:'🌍', color:'#14b8a6', w:90, h:80, d:90,  x:-60, z:90,   roof:{w:100,h:14,d:100,c:'#0f766e'}},
+  {id:'lab',        title:'Cyber Lab',   icon:'🧪', color:'#eab308', w:100,h:110,d:100, x:40,  z:-270, roof:{w:60,h:26,d:60,c:'#a16207'}},
+  {id:'contact',    title:'Lighthouse',  icon:'📡', color:'#ec4899', w:60, h:150,d:60,  x:270, z:230,  roof:{w:40,h:34,d:40,c:'#fbcfe8'}},
+];
+
+function shade(hex, f){
+  const n = parseInt(hex.slice(1),16);
+  let r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  r=Math.min(255,Math.round(r*f)); g=Math.min(255,Math.round(g*f)); b=Math.min(255,Math.round(b*f));
+  return `rgb(${r},${g},${b})`;
+}
+
+// a box whose centre is on the building's vertical axis; base = height of its bottom above the ground
+function makeBox(parent, w,h,d, color, base, windows){
+  const box = document.createElement('div');
+  box.className = 'box';
+  box.style.cssText = `width:${w}px;height:${h}px;left:${-w/2}px;top:${-(base+h)}px`;
+  const faces = [
+    {fw:w, fh:h, t:`translateZ(${d/2}px)`,                 bg:shade(color,1),   win:windows},
+    {fw:w, fh:h, t:`rotateY(180deg) translateZ(${d/2}px)`, bg:shade(color,.85), win:windows},
+    {fw:d, fh:h, t:`rotateY(90deg) translateZ(${w/2}px)`,  bg:shade(color,.72), win:windows},
+    {fw:d, fh:h, t:`rotateY(-90deg) translateZ(${w/2}px)`, bg:shade(color,.8),  win:windows},
+    {fw:w, fh:d, t:`rotateX(90deg) translateZ(${h/2}px)`,  bg:shade(color,1.25)},
+  ];
+  faces.forEach(f=>{
+    const el = document.createElement('div');
+    el.className = 'face' + (f.win ? ' win' : '');
+    // centre every face on the box centre so non-cubic boxes line up
+    el.style.cssText = `width:${f.fw}px;height:${f.fh}px;left:${(w-f.fw)/2}px;top:${(h-f.fh)/2}px;transform:${f.t};background-color:${f.bg}`;
+    box.appendChild(el);
+  });
+  parent.appendChild(box);
+}
+
+const world = document.getElementById('world');
+const labelsLayer = document.getElementById('labels');
+const sectionsBox = document.getElementById('sections');
+const cityWrap = document.getElementById('cityWrap');
+const anchors = [];
+let moved = false;
+
+BUILDINGS.forEach((b,i)=>{
+  const bld = document.createElement('div');
+  bld.className = 'bld';
+  bld.style.transform = `translate3d(${b.x}px, 0px, ${b.z}px)`;
+
+  const body = document.createElement('div');
+  body.className = 'bld-body';
+  makeBox(body, b.w,b.h,b.d, b.color, 0, true);
+  let top = b.h;
+  if(b.roof){ makeBox(body, b.roof.w,b.roof.h,b.roof.d, b.roof.c, b.h, false); top += b.roof.h; }
+  bld.appendChild(body);
+
+  const anchor = document.createElement('div');
+  anchor.className = 'anchor';
+  anchor.style.transform = `translate3d(0, ${-(top+14)}px, 0)`;
+  bld.appendChild(anchor);
+  anchors.push({id:b.id, el:anchor});
+
+  const hov = on => { body.classList.toggle('hover', on); sec.classList.toggle('hover', on); };
+  const open = ()=>{ if(!moved) openModal(i); };
+
+  bld.addEventListener('mouseenter', ()=> hov(true));
+  bld.addEventListener('mouseleave', ()=> hov(false));
+  bld.addEventListener('click', open);
+  world.appendChild(bld);
+
+  const pin = document.createElement('button');
+  pin.className = 'pin';
+  pin.id = 'pin-'+b.id;
+  pin.innerHTML = `<span class="ico">${b.icon}</span><span>${b.title}</span>`;
+  pin.addEventListener('click', open);
+  pin.addEventListener('mouseenter', ()=> hov(true));
+  pin.addEventListener('mouseleave', ()=> hov(false));
+  labelsLayer.appendChild(pin);
+
+  const sec = document.createElement('button');
+  sec.className = 'sec';
+  sec.style.setProperty('--c', b.color);
+  sec.innerHTML = `<i></i>${b.icon} ${b.title}`;
+  sec.addEventListener('click', ()=> openModal(i));
+  sec.addEventListener('mouseenter', ()=> hov(true));
+  sec.addEventListener('mouseleave', ()=> hov(false));
+  sectionsBox.appendChild(sec);
+});
+
+// keep the whole city inside the frame
+function fit(){
+  const r = cityWrap.getBoundingClientRect();
+  const z = Math.max(.4, Math.min(r.width/920, r.height/830, 1.15));
+  world.style.setProperty('--zoom', z.toFixed(3));
+}
+fit(); window.addEventListener('resize', fit);
+
+function updateLabels(){
+  const wrapRect = cityWrap.getBoundingClientRect();
+  anchors.forEach(a=>{
+    const r = a.el.getBoundingClientRect();
+    document.getElementById('pin-'+a.id).style.translate = `${r.left-wrapRect.left}px ${r.top-wrapRect.top}px`;
+  });
+  requestAnimationFrame(updateLabels);
+}
+requestAnimationFrame(updateLabels);
+
+// drag to spin + idle auto-rotate (no pointer capture, so clicks still reach buildings and signs)
+let spin = -28, dragging=false, lastX=0, startX=0, idle=true, paused=false, modalOpen=false, idleT;
+function render(){ world.style.setProperty('--spin', spin+'deg'); }
+render();
+cityWrap.addEventListener('pointerdown', e=>{
+  if(e.target.closest('.ctl')) return;
+  dragging=true; moved=false; idle=false; clearTimeout(idleT); lastX=startX=e.clientX;
+});
+window.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  if(!moved){ if(Math.abs(e.clientX-startX)<6) return; moved=true; lastX=e.clientX; }
+  spin += (e.clientX-lastX)*0.35; lastX=e.clientX; render();
+});
+function endDrag(){ if(!dragging) return; dragging=false; idleT=setTimeout(()=>idle=true, 2500); setTimeout(()=>moved=false,0); }
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+(function loop(){
+  if(idle && !dragging && !paused && !modalOpen){ spin += 0.045; render(); }
+  requestAnimationFrame(loop);
+})();
+const spinBtn = document.getElementById('spinBtn');
+spinBtn.addEventListener('click', ()=>{
+  paused = !paused;
+  spinBtn.textContent = paused ? '▶️' : '⏸️';
+  spinBtn.setAttribute('aria-label', paused ? 'Resume auto-rotate' : 'Pause auto-rotate');
+});
+
+
+// ---- contact details are assembled at runtime (kept out of the HTML source to deter scrapers)
+const CT = {g:'sayemeen21-blip'};
+const SHOW = {gh:()=>'github.com/'+CT.g};
+const HREF = {gh:()=>'https://github.com/'+CT.g};
+function hydrate(root){
+  root.querySelectorAll('[data-c]').forEach(el=>{
+    const k = el.dataset.c;
+    if(el.tagName==='A') el.href = HREF[k]();
+    if('show' in el.dataset) el.textContent = SHOW[k]();
+  });
+  root.querySelectorAll('[data-open]').forEach(el=> el.addEventListener('click', ()=>{
+    openModal(BUILDINGS.findIndex(b=>b.id===el.dataset.open));
+    if(el.dataset.tab){ const t = modalBody.querySelector('.tab[data-tab="'+el.dataset.tab+'"]'); if(t) t.click(); }
+  }));
+}
+hydrate(document);
+
+let cspViolations = 0;
+document.addEventListener('securitypolicyviolation', ()=> cspViolations++);
+
+// ---- Lab tools
+function ip2n(s){
+  const m = s.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if(!m) return null;
+  const o = m.slice(1).map(Number);
+  if(o.some(x=>x>255)) return null;
+  return ((o[0]<<24)|(o[1]<<16)|(o[2]<<8)|o[3])>>>0;
+}
+const n2ip = n => [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+const n2bin = n => n2ip(n).split('.').map(x=>Number(x).toString(2).padStart(8,'0')).join('.');
+function ipType(n){
+  const a=n>>>24, b=(n>>>16)&255;
+  if(a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)) return 'Private (RFC 1918)';
+  if(a===127) return 'Loopback';
+  if(a===169&&b===254) return 'Link-local (APIPA)';
+  if(a===100&&b>=64&&b<=127) return 'Shared / CGNAT (100.64.0.0/10)';
+  if(a>=224&&a<=239) return 'Multicast';
+  if(a>=240) return 'Reserved';
+  return 'Public';
+}
+function subnet(str){
+  const parts = str.trim().split('/');
+  if(parts.length!==2 || !/^\d{1,2}$/.test(parts[1])) return null;
+  const ip = ip2n(parts[0]), pre = Number(parts[1]);
+  if(ip===null || pre>32) return null;
+  const mask = pre===0 ? 0 : (0xFFFFFFFF << (32-pre))>>>0;
+  const net = (ip & mask)>>>0, bc = (net | (~mask>>>0))>>>0;
+  const two = pre>=31;
+  return {ip, pre, mask, net, bc,
+    first: two ? net : net+1, last: two ? bc : bc-1,
+    usable: pre===32 ? 1 : pre===31 ? 2 : 2**(32-pre)-2};
+}
+function kv(rows){
+  const t = document.createElement('table'); t.className='skilltbl';
+  rows.forEach(([k,v])=>{ const tr=t.insertRow(); tr.insertCell().textContent=k; const c=tr.insertCell(); c.textContent=v; c.className='mono'; });
+  return t;
+}
+async function digestHex(alg, txt){
+  const buf = await crypto.subtle.digest(alg, new TextEncoder().encode(txt));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function bitDiff(a,b){
+  let n=0;
+  for(let i=0;i<a.length;i++){ let x=parseInt(a[i],16)^parseInt(b[i],16); while(x){ n+=x&1; x>>=1; } }
+  return n;
+}
+const COMMON = ['password','passw0rd','qwerty','123456','111111','letmein','admin','welcome','iloveyou','abc123','monkey','dragon','login'];
+function pwScore(p){
+  let pool=0;
+  if(/[a-z]/.test(p)) pool+=26; if(/[A-Z]/.test(p)) pool+=26; if(/\d/.test(p)) pool+=10; if(/[^A-Za-z0-9]/.test(p)) pool+=33;
+  const uniq = new Set(p).size;
+  const eff = uniq + (p.length-uniq)*0.25;            // repeated characters add little
+  let bits = eff*Math.log2(pool);
+  const low = p.toLowerCase();
+  const hit = COMMON.find(w=>low.includes(w));
+  if(hit) bits = Math.min(bits, 18 + Math.max(0,p.length-hit.length)*3);  // dictionary words are cheap to guess
+  return {bits, hit};
+}
+function human(sec){
+  if(sec<1) return 'instantly';
+  const U=[['second',60],['minute',60],['hour',24],['day',365],['year',1e3]];
+  let v=sec;
+  for(const [n,l] of U){ if(v<l) return Math.round(v)+' '+n+(Math.round(v)===1?'':'s'); v/=l; }
+  return v>1.4e7 ? 'longer than the age of the universe' : Math.round(v*1000).toLocaleString()+' years';
+}
+
+
+// ---- Math Lab helpers
+function errBox(el,msg){ el.textContent=''; const m=document.createElement('span'); m.className='bad'; m.textContent=msg; el.append(m); }
+function grid(head, rows, cls){
+  const t=document.createElement('table'); t.className='skilltbl tt '+(cls||'');
+  if(head.length){ const hr=t.createTHead().insertRow(); head.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; hr.append(th); }); }
+  const tb=t.createTBody(); rows.forEach(r=>{ const tr=tb.insertRow(); r.forEach(v=>tr.insertCell().textContent=v); });
+  return t;
+}
+const fmtN = x => Number.isInteger(x) ? String(x) : (Math.round(x*1e4)/1e4).toString();
+function hbar(label, frac, text){
+  const d=document.createElement('div'); d.className='hb';
+  const a=document.createElement('span'); a.textContent=label;
+  const b=document.createElement('div'), i=document.createElement('i'); i.style.width=Math.max(0,Math.min(100,frac*100))+'%'; b.append(i);
+  const c=document.createElement('span'); c.textContent=text;
+  d.append(a,b,c); return d;
+}
+
+// Boolean expression parser (recursive descent — no eval)
+function parseLogic(src){
+  const toks=[]; const re=/\s*(<->|->|[A-Za-z]|[!~&|^()])/y; let pos=0;
+  while(pos<src.length){
+    re.lastIndex=pos; const m=re.exec(src);
+    if(!m){ if(src.slice(pos).trim()==='') break; throw new Error('Unexpected character "'+src.slice(pos).trim()[0]+'"'); }
+    toks.push(m[1]); pos=re.lastIndex;
+  }
+  if(!toks.length) throw new Error('Type an expression, e.g. (A -> B) & !C');
+  let i=0; const vars=[]; const peek=()=>toks[i];
+  function atom(){
+    const t=toks[i++];
+    if(t===undefined) throw new Error('The expression ends too early');
+    if(t==='('){ const f=iff(); if(toks[i++]!==')') throw new Error('Missing ")"'); return f; }
+    if(/^[A-Za-z]$/.test(t)){ const v=t.toUpperCase(); if(!vars.includes(v)) vars.push(v); return e=>e[v]; }
+    throw new Error('Unexpected "'+t+'"');
+  }
+  function not(){ if(peek()==='!'||peek()==='~'){ i++; const f=not(); return e=>!f(e); } return atom(); }
+  function and(){ let l=not(); while(peek()==='&'){ i++; const a=l,b=not(); l=e=>a(e)&&b(e); } return l; }
+  function xor(){ let l=and(); while(peek()==='^'){ i++; const a=l,b=and(); l=e=>a(e)!==b(e); } return l; }
+  function or(){ let l=xor(); while(peek()==='|'){ i++; const a=l,b=xor(); l=e=>a(e)||b(e); } return l; }
+  function imp(){ const l=or(); if(peek()==='->'){ i++; const r=imp(); return e=>!l(e)||r(e); } return l; }
+  function iff(){ let l=imp(); while(peek()==='<->'){ i++; const a=l,b=imp(); l=e=>a(e)===b(e); } return l; }
+  const f=iff();
+  if(i<toks.length) throw new Error('Unexpected "'+toks[i]+'"');
+  if(vars.length>5) throw new Error('Use at most 5 variables');
+  vars.sort();
+  return {f,vars};
+}
+
+// sorting algorithms as generators: yield {c:[i,j]} for a comparison, {s:[i,j]} for a swap
+function* gBubble(a){ for(let i=0;i<a.length-1;i++) for(let j=0;j<a.length-1-i;j++){ yield {c:[j,j+1]}; if(a[j]>a[j+1]){ [a[j],a[j+1]]=[a[j+1],a[j]]; yield {s:[j,j+1]}; } } }
+function* gInsertion(a){ for(let i=1;i<a.length;i++){ let j=i; while(j>0){ yield {c:[j-1,j]}; if(a[j-1]>a[j]){ [a[j-1],a[j]]=[a[j],a[j-1]]; yield {s:[j-1,j]}; j--; } else break; } } }
+function* gQuick(a,lo=0,hi=a.length-1){
+  if(lo>=hi) return;
+  const p=a[hi]; let i=lo;
+  for(let j=lo;j<hi;j++){ yield {c:[j,hi]}; if(a[j]<p){ [a[i],a[j]]=[a[j],a[i]]; yield {s:[i,j]}; i++; } }
+  [a[i],a[hi]]=[a[hi],a[i]]; yield {s:[i,hi]};
+  yield* gQuick(a,lo,i-1); yield* gQuick(a,i+1,hi);
+}
+const SORTS = {bubble:[gBubble,'O(n²)'], insertion:[gInsertion,'O(n²)'], quick:[gQuick,'O(n log n) on average']};
+
+// CPU scheduling
+function schedule(procs, alg, q){
+  const P=procs.map(p=>({...p})).sort((x,y)=>x.a-y.a);
+  const segs=[], comp={}; let t=0;
+  if(alg==='rr'){
+    const rem={}; P.forEach(p=>rem[p.n]=p.b);
+    const queue=[]; let idx=0, done=0;
+    const admit=()=>{ while(idx<P.length && P[idx].a<=t) queue.push(P[idx++]); };
+    admit();
+    while(done<P.length){
+      if(!queue.length){ t=P[idx].a; admit(); continue; }
+      const p=queue.shift(), run=Math.min(q,rem[p.n]);
+      segs.push({n:p.n,s:t,e:t+run}); t+=run; rem[p.n]-=run; admit();
+      if(rem[p.n]>0) queue.push(p); else { comp[p.n]=t; done++; }
+    }
+  } else {
+    const left=[...P];
+    while(left.length){
+      const ready=left.filter(p=>p.a<=t);
+      if(!ready.length){ t=Math.min(...left.map(p=>p.a)); continue; }
+      ready.sort(alg==='sjf' ? (x,y)=>x.b-y.b||x.a-y.a : (x,y)=>x.a-y.a);
+      const p=ready[0]; left.splice(left.indexOf(p),1);
+      segs.push({n:p.n,s:t,e:t+p.b}); t+=p.b; comp[p.n]=t;
+    }
+  }
+  return {segs,comp,P};
+}
+
+function parseIntLoose(s){
+  s=s.trim().toLowerCase().replace(/_/g,''); let m;
+  if((m=s.match(/^(-?)0b([01]+)$/))) return (m[1]?-1:1)*parseInt(m[2],2);
+  if((m=s.match(/^(-?)0x([0-9a-f]+)$/))) return (m[1]?-1:1)*parseInt(m[2],16);
+  if(/^-?\d+$/.test(s)) return parseInt(s,10);
+  return NaN;
+}
+const nib = b => b.replace(/(.{4})(?=.)/g,'$1 ');
+
+// matrices
+function parseMat(txt){
+  const rows=txt.trim().split(/\n+/).map(r=>r.trim().split(/[\s,;]+/).map(Number));
+  const n=rows.length;
+  if(!txt.trim()||n>4||rows.some(r=>r.length!==n||r.some(x=>!isFinite(x)))) throw new Error('Enter a square matrix up to 4×4, numbers separated by spaces.');
+  return rows;
+}
+function det(m){
+  const a=m.map(r=>[...r]), n=a.length; let d=1;
+  for(let c=0;c<n;c++){
+    let p=c; for(let r=c+1;r<n;r++) if(Math.abs(a[r][c])>Math.abs(a[p][c])) p=r;
+    if(Math.abs(a[p][c])<1e-12) return 0;
+    if(p!==c){ [a[p],a[c]]=[a[c],a[p]]; d=-d; }
+    d*=a[c][c];
+    for(let r=c+1;r<n;r++){ const f=a[r][c]/a[c][c]; for(let k=c;k<n;k++) a[r][k]-=f*a[c][k]; }
+  }
+  return d;
+}
+function inverse(m){
+  const n=m.length, a=m.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>i===j?1:0)]);
+  for(let c=0;c<n;c++){
+    let p=c; for(let r=c+1;r<n;r++) if(Math.abs(a[r][c])>Math.abs(a[p][c])) p=r;
+    if(Math.abs(a[p][c])<1e-12) return null;
+    [a[p],a[c]]=[a[c],a[p]];
+    const pv=a[c][c]; for(let k=0;k<2*n;k++) a[c][k]/=pv;
+    for(let r=0;r<n;r++) if(r!==c){ const f=a[r][c]; for(let k=0;k<2*n;k++) a[r][k]-=f*a[c][k]; }
+  }
+  return a.map(r=>r.slice(n));
+}
+
+const INIT = {
+  lab(root){
+    const $ = s => root.querySelector(s);
+    root.querySelectorAll('.tab').forEach(t=> t.addEventListener('click', ()=>{
+      root.querySelectorAll('.tab').forEach(x=>{ const on = x===t; x.classList.toggle('on',on); x.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll('.tool').forEach(p=> p.hidden = p.dataset.pane!==t.dataset.tab);
+    }));
+
+    // subnet calculator
+    const sIn=$('.sn-in'), sOut=$('.sn-out');
+    function runSubnet(){
+      sOut.textContent='';
+      const r = subnet(sIn.value);
+      if(!r){ const m=document.createElement('span'); m.className='bad'; m.textContent='Enter a valid IPv4 CIDR, e.g. 192.168.10.0/26'; sOut.append(m); return; }
+      sOut.append(kv([
+        ['Network', n2ip(r.net)+'/'+r.pre], ['Broadcast', n2ip(r.bc)],
+        ['Subnet mask', n2ip(r.mask)], ['Mask (binary)', n2bin(r.mask)],
+        ['Wildcard', n2ip((~r.mask)>>>0)],
+        ['Host range', n2ip(r.first)+' – '+n2ip(r.last)],
+        ['Usable hosts', r.usable.toLocaleString()], ['Address type', ipType(r.ip)],
+      ]));
+    }
+    sIn.addEventListener('input', runSubnet); runSubnet();
+
+    // hashing + avalanche effect
+    const hIn=$('.h-in'), hAlg=$('.h-alg'), hOut=$('.h-out'), hAv=$('.h-av');
+    async function runHash(){
+      if(!(window.crypto && crypto.subtle)){ hOut.textContent='Web Crypto needs a secure context (HTTPS).'; hAv.textContent=''; return; }
+      const alg=hAlg.value, t=hIn.value;
+      const h = await digestHex(alg,t);
+      hOut.textContent = h;
+      if(!t){ hAv.textContent=''; return; }
+      const flipped = t.slice(0,-1)+String.fromCharCode(t.charCodeAt(t.length-1)^1);
+      const h2 = await digestHex(alg,flipped);
+      const bits = h.length*4;
+      hAv.textContent = 'Avalanche effect: flipping a single bit of the input changed '+bitDiff(h,h2)+' of '+bits+' output bits ('+Math.round(bitDiff(h,h2)/bits*100)+'%).'+(alg==='SHA-1'?' SHA-1 is considered broken for collision resistance — prefer SHA-256+.':'');
+    }
+    hIn.addEventListener('input', runHash); hAlg.addEventListener('change', runHash); runHash();
+
+    // password strength
+    const pIn=$('.pw-in'), pBar=$('.pw-bar'), pOut=$('.pw-out');
+    function runPw(){
+      pOut.textContent='';
+      const p=pIn.value;
+      if(!p){ pBar.style.width='0%'; return; }
+      const {bits,hit}=pwScore(p);
+      const lvl = bits<28?['Very weak','#ef4444']:bits<36?['Weak','#f97316']:bits<60?['Fair','#eab308']:bits<80?['Strong','#22c55e']:['Very strong','#16a34a'];
+      pBar.style.width = Math.min(100,bits/90*100)+'%'; pBar.style.setProperty('--bc', lvl[1]);
+      const secs = Math.pow(2,bits)/2/1e10;
+      const rows=[['Verdict',lvl[0]],['Entropy (estimate)',bits.toFixed(1)+' bits'],['Offline crack time*',human(secs)]];
+      pOut.append(kv(rows));
+      const tips=[]; if(hit) tips.push('Contains a common word ("'+hit+'").'); if(p.length<12) tips.push('Use 12+ characters — length matters most.'); if(!/[^A-Za-z0-9]/.test(p)&&p.length<16) tips.push('A passphrase of 4+ random words is easy to remember and strong.');
+      const note=document.createElement('p'); note.className='out'; note.textContent='*Assumes 10 billion guesses/second against a fast, unsalted hash. '+tips.join(' '); pOut.append(note);
+    }
+    pIn.addEventListener('input', runPw);
+  },
+
+  mathlab(root){
+    const $ = s => root.querySelector(s);
+    root.querySelectorAll('.tab[data-tab]').forEach(t=> t.addEventListener('click', ()=>{
+      root.querySelectorAll('.tab[data-tab]').forEach(x=>{ const on = x===t; x.classList.toggle('on',on); x.setAttribute('aria-selected', String(on)); });
+      root.querySelectorAll('.tool').forEach(p=> p.hidden = p.dataset.pane!==t.dataset.tab);
+    }));
+
+    // 1 — truth tables
+    const lgIn=$('.lg-in'), lgOut=$('.lg-out');
+    function runLogic(){
+      let r; try{ r=parseLogic(lgIn.value); }catch(e){ errBox(lgOut,e.message); return; }
+      const {f,vars}=r, n=vars.length, rows=[]; let T=0;
+      for(let m=0;m<2**n;m++){
+        const env={}; vars.forEach((v,k)=> env[v]=!((m>>(n-1-k))&1));
+        const res=f(env); if(res) T++;
+        rows.push([...vars.map(v=>env[v]?'T':'F'), res?'T':'F']);
+      }
+      lgOut.textContent='';
+      lgOut.append(grid([...vars,'Result'], rows));
+      const v=document.createElement('p'); v.className='out';
+      v.textContent = T===2**n ? 'Tautology — always true.' : T===0 ? 'Contradiction — always false.' : 'Contingent — true in '+T+' of '+2**n+' rows.';
+      lgOut.append(v);
+    }
+    lgIn.addEventListener('input', runLogic); runLogic();
+
+    // 2 — sorting visualiser
+    const bars=$('.al-bars'), alSel=$('.al-alg'), alInfo=$('.al-info');
+    const N=24; let arr=[], timer=0;
+    const els=Array.from({length:N},()=>{ const i=document.createElement('i'); bars.append(i); return i; });
+    function draw(hl=[],done=false){ els.forEach((e,k)=>{ e.style.height=(arr[k]/N*100)+'%'; e.className = done?'done':(hl.includes(k)?'hl':''); }); }
+    function shuffle(){
+      clearTimeout(timer);
+      arr=Array.from({length:N},(_,k)=>k+1);
+      for(let i=N-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+      draw(); alInfo.textContent='Pick an algorithm and press Run.';
+    }
+    function run(){
+      clearTimeout(timer);
+      if(arr.every((v,k)=>v===k+1)) shuffle();
+      const [gen,cx]=SORTS[alSel.value]; const g=gen(arr); let c=0,sw=0;
+      (function step(){
+        if(!bars.isConnected) return;
+        const r=g.next();
+        if(r.done){ draw([],true); alInfo.textContent='Sorted — '+c+' comparisons, '+sw+' swaps (n = '+N+', '+cx+').'; return; }
+        if(r.value.c) c++; else sw++;
+        draw(r.value.c||r.value.s);
+        alInfo.textContent='Comparisons: '+c+' · Swaps: '+sw+' · '+cx;
+        timer=setTimeout(step,30);
+      })();
+    }
+    $('.al-run').addEventListener('click', run); $('.al-shuf').addEventListener('click', shuffle); alSel.addEventListener('change', shuffle);
+    shuffle();
+
+    // 3 — CPU scheduler
+    const osIn=$('.os-in'), osAlg=$('.os-alg'), osQ=$('.os-q'), osG=$('.os-g'), osOut=$('.os-out');
+    function runOs(){
+      osG.textContent=''; osOut.textContent='';
+      const procs=[], names=new Set();
+      for(const line of osIn.value.split(/\n|;/)){
+        if(!line.trim()) continue;
+        const t=line.trim().split(/[\s,]+/);
+        const a=Number(t[1]), b=Number(t[2]);
+        if(t.length<3||!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<1||names.has(t[0])){ errBox(osOut,'Each line needs: unique name, arrival ≥ 0, burst ≥ 1 (whole numbers).'); return; }
+        names.add(t[0]); procs.push({n:t[0],a,b});
+      }
+      if(!procs.length||procs.length>8){ errBox(osOut,'Enter 1–8 processes.'); return; }
+      const q=Math.max(1,Math.min(20,parseInt(osQ.value)||1));
+      const {segs,comp,P}=schedule(procs,osAlg.value,q);
+      let prev=0; const hue={}; P.forEach((p,k)=>hue[p.n]=(k*67+210)%360);
+      segs.forEach(sg=>{
+        if(sg.s>prev){ const d=document.createElement('div'); d.className='idle'; d.style.flex=String(sg.s-prev); d.textContent='idle'; osG.append(d); }
+        const d=document.createElement('div'); d.style.flex=String(sg.e-sg.s); d.style.background='hsl('+hue[sg.n]+' 65% 45%)';
+        const nm=document.createElement('span'); nm.textContent=sg.n; const sm=document.createElement('small'); sm.textContent=sg.s;
+        d.append(nm,sm); osG.append(d); prev=sg.e;
+      });
+      let tw=0,tt=0;
+      const rows=P.map(p=>{ const ct=comp[p.n], ta=ct-p.a, w=ta-p.b; tw+=w; tt+=ta; return [p.n,p.a,p.b,ct,ta,w]; });
+      osOut.append(grid(['Process','Arrival','Burst','Done at','Turnaround','Waiting'],rows));
+      const sum=document.createElement('p'); sum.className='out';
+      sum.textContent='Average waiting time: '+(tw/P.length).toFixed(2)+' · average turnaround: '+(tt/P.length).toFixed(2)+' · finished at t = '+prev+'. (Numbers under the blocks are start times.)';
+      osOut.append(sum);
+    }
+    [osIn,osQ].forEach(e=>e.addEventListener('input',runOs)); osAlg.addEventListener('change',runOs); runOs();
+
+    // 4 — number systems + IEEE-754
+    const nuIn=$('.nu-in'), nuOut=$('.nu-out'), flIn=$('.fl-in'), flOut=$('.fl-out');
+    function runNum(){
+      nuOut.textContent=''; const n=parseIntLoose(nuIn.value);
+      if(!Number.isFinite(n)||n<-2147483648||n>4294967295){ errBox(nuOut,'Enter an integer between −2³¹ and 2³²−1.'); return; }
+      const sg=n<0?'-':'', ab=Math.abs(n);
+      const w = n>=-128&&n<=127 ? 8 : n>=-32768&&n<=32767 ? 16 : 32;
+      const u = w===32 ? n>>>0 : (n & ((1<<w)-1));
+      nuOut.append(kv([['Decimal',String(n)],['Binary',sg+ab.toString(2)],['Hexadecimal',sg+'0x'+ab.toString(16).toUpperCase()],['Octal',sg+ab.toString(8)],
+        ["Two's complement ("+w+"-bit)", nib(u.toString(2).padStart(w,'0'))]]));
+    }
+    function runFloat(){
+      flOut.textContent=''; const v=parseFloat(flIn.value);
+      if(Number.isNaN(v)){ errBox(flOut,'Enter a number, e.g. 0.1 or -3.75'); return; }
+      const dv=new DataView(new ArrayBuffer(4)); dv.setFloat32(0,v);
+      const bits=dv.getUint32(0).toString(2).padStart(32,'0'), e=parseInt(bits.slice(1,9),2);
+      const exp = e===0 ? 'subnormal / zero' : e===255 ? 'infinity / NaN' : e+' − 127 = '+(e-127);
+      const st=dv.getFloat32(0);
+      flOut.append(kv([['Sign | exponent | mantissa', bits[0]+' | '+bits.slice(1,9)+' | '+bits.slice(9)],['Exponent',exp],['Value actually stored',Number.isFinite(st)?st.toPrecision(10):String(st)],
+        ['Rounding error',Number.isFinite(st)?(st-v).toExponential(3):'—']]));
+    }
+    nuIn.addEventListener('input',runNum); flIn.addEventListener('input',runFloat); runNum(); runFloat();
+
+    // 5 — statistics + Monte-Carlo dice
+    const stIn=$('.st-in'), stOut=$('.st-out'), stDice=$('.st-dice');
+    function runStats(){
+      stOut.textContent='';
+      const xs=stIn.value.split(/[\s,;]+/).filter(Boolean).map(Number);
+      if(!xs.length||xs.length>500||xs.some(x=>!Number.isFinite(x))){ errBox(stOut,'Enter 1–500 numbers separated by commas or spaces.'); return; }
+      const n=xs.length, mean=xs.reduce((a,b)=>a+b,0)/n, srt=[...xs].sort((a,b)=>a-b);
+      const med = n%2 ? srt[(n-1)/2] : (srt[n/2-1]+srt[n/2])/2;
+      const cnt=new Map(); xs.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));
+      const mx=Math.max(...cnt.values()), modes=[...cnt].filter(([,c])=>c===mx).map(([k])=>k);
+      const ss=xs.reduce((a,x)=>a+(x-mean)**2,0);
+      const rows=[['Count (n)',n],['Mean',fmtN(mean)],['Median',fmtN(med)],['Mode',mx===1?'none (all values unique)':modes.map(fmtN).join(', ')],['Min / max',fmtN(srt[0])+' / '+fmtN(srt[n-1])],['Range',fmtN(srt[n-1]-srt[0])],
+        ['Variance (population)',fmtN(ss/n)],['Std. deviation (population)',fmtN(Math.sqrt(ss/n))]];
+      if(n>1){ rows.push(['Variance (sample)',fmtN(ss/(n-1))],['Std. deviation (sample)',fmtN(Math.sqrt(ss/(n-1)))]); }
+      stOut.append(kv(rows));
+    }
+    stIn.addEventListener('input',runStats); runStats();
+    $('.st-sim').addEventListener('click', ()=>{
+      const R=10000, c=Array(13).fill(0);
+      for(let i=0;i<R;i++) c[(1+Math.floor(Math.random()*6))+(1+Math.floor(Math.random()*6))]++;
+      stDice.textContent='';
+      for(let s=2;s<=12;s++){ const th=(6-Math.abs(s-7))/36*100, em=c[s]/R*100; stDice.append(hbar('sum '+s, em/18, em.toFixed(1)+'% (theory '+th.toFixed(1)+'%)')); }
+      const p=document.createElement('p'); p.className='out'; p.textContent='Law of large numbers: with more rolls, the observed frequencies converge to the theoretical probabilities.'; stDice.append(p);
+    });
+
+    // 6 — matrices
+    const mxIn=$('.mx-in'), mxOut=$('.mx-out');
+    function runMat(){
+      mxOut.textContent='';
+      let m; try{ m=parseMat(mxIn.value); }catch(e){ errBox(mxOut,e.message); return; }
+      const d=det(m), iv=inverse(m), n=m.length;
+      mxOut.append(kv([['Determinant',fmtN(d)],['Invertible',iv?'yes (det ≠ 0)':'no — singular matrix']]));
+      const wrap=document.createElement('div'); wrap.className='mt';
+      const lab=(t)=>{ const p=document.createElement('p'); p.className='out'; p.textContent=t; return p; };
+      wrap.append(lab('Transpose'), grid([], m[0].map((_,j)=>m.map(r=>fmtN(r[j]))),'mat'));
+      if(iv){ wrap.append(lab('Inverse'), grid([], iv.map(r=>r.map(x=>fmtN(x+0))),'mat')); }
+      mxOut.append(wrap);
+    }
+    mxIn.addEventListener('input',runMat); runMat();
+
+    // 7 — weighted decision matrix
+    const dcCrit=$('.dc-crit'), dcOpt=$('.dc-opt'), dcOut=$('.dc-out');
+    function runDecide(){
+      dcOut.textContent='';
+      const crit=dcCrit.value.split(',').map(x=>x.split(':')).map(([n,w])=>({n:(n||'').trim(),w:Number(w)}));
+      if(!crit.length||crit.some(c=>!c.n||!(c.w>0)||c.w>10)){ errBox(dcOut,'Criteria look like  Name:weight  (weight 1–10), separated by commas.'); return; }
+      const opts=[];
+      for(const line of dcOpt.value.split('\n')){
+        if(!line.trim()) continue;
+        const k=line.indexOf(':'); if(k<1){ errBox(dcOut,'Each option looks like  Name: 7, 5, 9'); return; }
+        const sc=line.slice(k+1).split(',').map(Number);
+        if(sc.length!==crit.length||sc.some(x=>!Number.isFinite(x)||x<0||x>10)){ errBox(dcOut,'"'+line.slice(0,k).trim()+'" needs exactly '+crit.length+' scores between 0 and 10.'); return; }
+        opts.push({n:line.slice(0,k).trim(), v:sc.reduce((a,x,i)=>a+x*crit[i].w,0)/crit.reduce((a,c)=>a+c.w,0)});
+      }
+      if(!opts.length||opts.length>8){ errBox(dcOut,'Enter 1–8 options.'); return; }
+      opts.sort((a,b)=>b.v-a.v);
+      opts.forEach((o,i)=> dcOut.append(hbar((i===0?'🏆 ':'')+o.n, o.v/10, o.v.toFixed(2)+' / 10')));
+    }
+    [dcCrit,dcOpt].forEach(e=>e.addEventListener('input',runDecide)); runDecide();
+  },
+
+  security(root){
+    const $ = s => root.querySelector(s);
+    const set=(sel,text,cls)=>{ const e=$(sel); e.textContent=text; if(cls) e.className=cls; };
+    const https = location.protocol==='https:';
+    set('.lc-proto', https ? 'HTTPS (encrypted)' : location.protocol.replace(':','')+' (HTTPS applies once hosted)', https?'ok':'warn');
+    const csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    set('.lc-csp', csp?'Yes':'No', csp?'ok':'warn');
+    set('.lc-viol', String(cspViolations), cspViolations===0?'ok':'warn');
+    const ck = document.cookie ? document.cookie.split(';').length : 0;
+    set('.lc-cookie', ck===0?'None':String(ck), ck===0?'ok':'warn');
+    const hosts = new Set();
+    try{ performance.getEntriesByType('resource').forEach(e=>{ const u=new URL(e.name); if(u.origin!==location.origin) hosts.add(u.hostname); }); }catch(e){}
+    set('.lc-ext', hosts.size ? [...hosts].join(', ') : 'None', hosts.size?'warn':'ok');
+  }
+};
+
+// modal
+const overlay = document.getElementById('modalOverlay');
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+const prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+let cur = 0, lastFocus = null;
+function openModal(i){
+  const n = BUILDINGS.length;
+  cur = (i+n)%n;
+  const b = BUILDINGS[cur];
+  if(!modalOpen) lastFocus = document.activeElement;
+  modalBody.innerHTML = document.getElementById('tmpl-'+b.id).innerHTML;
+  hydrate(modalBody);
+  if(INIT[b.id]) INIT[b.id](modalBody);
+  modal.style.setProperty('--c', b.color);
+  const p = BUILDINGS[(cur-1+n)%n], q = BUILDINGS[(cur+1)%n];
+  prevBtn.textContent = '← '+p.title; nextBtn.textContent = q.title+' →';
+  modal.scrollTop = 0;
+  overlay.classList.add('open'); modalOpen = true;
+  document.getElementById('modalClose').focus({preventScroll:true});
+}
+function closeModal(){ overlay.classList.remove('open'); modalOpen=false; if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }
+prevBtn.addEventListener('click', ()=> openModal(cur-1));
+nextBtn.addEventListener('click', ()=> openModal(cur+1));
+document.getElementById('modalClose').addEventListener('click', closeModal);
+overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+document.addEventListener('keydown', e=>{
+  if(!modalOpen) return;
+  if(e.key==='Escape') closeModal();
+  else if(e.key==='ArrowLeft') openModal(cur-1);
+  else if(e.key==='ArrowRight') openModal(cur+1);
+});
+
+// plain-text CV for print / save as PDF
+(function(){
+  const pc = document.getElementById('printCv');
+  pc.innerHTML = '<h1>Ummay Solmatus Sayemeen</h1><p class="pc-sub">B.Sc. Applied Computer Science (3rd year) · IT Internship Candidate · Wrocław, Poland (open to on-site, hybrid or remote)<br>'+SHOW.gh()+'</p>' +
+    BUILDINGS.filter(b=>!['contact','lab','mathlab','security'].includes(b.id)).map(b=>'<section>'+document.getElementById('tmpl-'+b.id).innerHTML.replace(/<h2>[^\s]+\s/,'<h2>')+'</section>').join('') +
+    '<p class="pc-note"></p>';
+  pc.querySelector('.pc-note').textContent = document.querySelector('footer details p').textContent;
+  hydrate(pc);
+})();
+document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+
+// theme + day/night
+const themeBtn = document.getElementById('themeBtn');
+const sun = document.getElementById('sun'), moon = document.getElementById('moon');
+const starsBox = document.getElementById('stars');
+for(let i=0;i<40;i++){
+  const s=document.createElement('div'); s.className='star';
+  s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*55+'%';
+  s.style.animationDelay=(Math.random()*2)+'s';
+  starsBox.appendChild(s);
+}
+function applyTheme(t){
+  if(t==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    themeBtn.textContent='☀️'; sun.style.opacity=0; moon.style.opacity=1; starsBox.style.opacity=1;
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeBtn.textContent='🌙'; sun.style.opacity=1; moon.style.opacity=0; starsBox.style.opacity=0;
+  }
+}
+let saved = 'light';
+try{ saved = localStorage.getItem('cv-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }catch(e){}
+applyTheme(saved);
+themeBtn.addEventListener('click', ()=>{
+  const next = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try{ localStorage.setItem('cv-theme', next); }catch(e){}
+});
+
+// simple one-column view, also reachable with #simple
+function setSimple(on){
+  const pc=document.getElementById('printCv');
+  document.body.classList.toggle('simple',on);
+  pc.setAttribute('aria-hidden',String(!on));
+  scrollTo(0,0);
+}
+const back=document.createElement('button'); back.id='backBtn'; back.className='chip'; back.textContent='← 3D city';
+document.getElementById('printCv').prepend(back);
+back.addEventListener('click',()=>{ history.replaceState(null,'',location.pathname); setSimple(false); });
+document.getElementById('simpleBtn').addEventListener('click',()=>{ history.replaceState(null,'','#simple'); setSimple(true); });
+addEventListener('hashchange',()=>setSimple(location.hash==='#simple'));
+if(location.hash==='#simple') setSimple(true);
+</script>
+</body>
+</html>
